@@ -64,8 +64,7 @@ public class ${name}PortalBlock extends NetherPortalBlock {
 	}
 
 	@Override ${mcc.getMethod("net.minecraft.block.NetherPortalBlock", "updatePostPlacement", "BlockState", "Direction", "BlockState", "IWorld", "BlockPos", "BlockPos")
-				   .replace("new PortalSize(", "new "+name+"PortalShape(")
-				   .replace("NetherPortalBlock.", name + "PortalBlock.")}
+				   .replace("new PortalSize(", "new "+name+"PortalShape(")}
 
 	@OnlyIn(Dist.CLIENT) @Override public void animateTick(BlockState state, World world, BlockPos pos, Random random) {
 		for (int i = 0; i < 4; i++) {
