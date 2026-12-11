@@ -1,7 +1,7 @@
 <#if w.hasElementsOfType("gui")>
-<@head>if (${input$entity} instanceof Player _player && _player.containerMenu instanceof ${JavaModName}Menus.MenuAccessor _menu) {</@head>
-	_menu.getSlots().get(${opt.toInt(input$slotid)}).set(ItemStack.EMPTY);
+<@head>if (${input$entity} instanceof PlayerEntity && ((PlayerEntity) ${input$entity}).openContainer instanceof ${JavaModName}Menus.MenuAccessor) {</@head>
+	((${JavaModName}Menus.MenuAccessor) ((PlayerEntity) ${input$entity}).openContainer).getSlots().get(${opt.toInt(input$slotid)}).putStack(ItemStack.EMPTY);
 <@tail>
-	_player.containerMenu.broadcastChanges();
+	((PlayerEntity) ${input$entity}).openContainer.detectAndSendChanges();
 }</@tail>
 </#if>

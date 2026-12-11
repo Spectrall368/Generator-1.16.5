@@ -1,2 +1,2 @@
-if (world instanceof Level _level && !_level.isClientSide())
-	_level.explode(null, ${input$x}, ${input$y}, ${input$z}, ${opt.toFloat(input$power)}, Explosion.BlockInteraction.${field$mode?replace("BLOCK", "DESTROY")?replace("MOB", "DESTROY")?replace("TNT", "BREAK")?replace("TRIGGER", "NONE")});
+if (world instanceof World && !((World) world).isRemote())
+	((World) world).createExplosion(null, ${input$x}, ${input$y}, ${input$z}, ${opt.toFloat(input$power)}, Explosion.Mode.${field$mode?replace("BLOCK", "DESTROY")?replace("MOB", "DESTROY")?replace("TNT", "BREAK")?replace("TRIGGER", "NONE")});

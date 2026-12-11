@@ -7,7 +7,7 @@
 	<#assign mixins = mixins + ['EnchantmentHelperMixin']>
 </#if>
 <#if w.getGElementsOfType('dimension')?filter(e -> e.enableCustomSkyboxTextures || e.enableCustomSunMoonTextures)?size != 0>
-    <#assign clientMixins = clientMixins + ['LevelRendererMixin']>
+    <#assign clientMixins = clientMixins + ['WorldRendererMixin']>
 </#if>
 {
   "required": true,

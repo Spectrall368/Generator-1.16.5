@@ -80,7 +80,7 @@ public class ${name}Enchantment extends Enchantment {
 		</#if>
 
 	public ${name}Enchantment() {
-		this(${data.supportedSlots.getMappedValue(2)});
+		this(${data.supportedSlots});
 	}
 
 	private ${name}Enchantment(EquipmentSlotType... slots) {

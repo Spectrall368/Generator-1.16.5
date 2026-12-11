@@ -54,7 +54,7 @@ public class ${JavaModName}Enchantments {
             PlayerEntity player = event.getAttackingPlayer();
 
 		    if (player == null) return;
-			ItemStack stack = player.getMainHandItem();
+			ItemStack stack = player.getHeldItemMainhand();
 
 			<#list livingEffects as ench>
                  ${ench.getModElement().getName()}Enchantment.onMobExperienceDrop(stack, event);
@@ -64,7 +64,7 @@ public class ${JavaModName}Enchantments {
 
 		<#if blockEffects?size != 0>
 		@SubscribeEvent public static void onBlockExperienceDrop(BlockEvent.BreakEvent event) {
-			ItemStack stack = event.getPlayer().getMainHandItem();
+			ItemStack stack = event.getPlayer().getHeldItemMainhand();
 
 			<#list blockEffects as ench>
                  ${ench.getModElement().getName()}Enchantment.onBlockExperienceDrop(stack, event);

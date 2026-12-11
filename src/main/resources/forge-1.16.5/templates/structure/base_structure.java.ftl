@@ -41,7 +41,7 @@ public abstract class ${JavaModName}StructureBase extends Structure<StructureCon
 
     public abstract GenerationStage.Decoration getDecorationStage();
 
-    public abstract StructureFeatureConfiguration getStructureFeatureConfiguration();
+    public abstract StructureSeparationSettings getStructureFeatureConfiguration();
 
     public abstract StructureFeature<?, ?> configuredFeature();
 

@@ -23,7 +23,7 @@ public-f net.minecraft.world.gen.settings.DimensionStructuresSettings field_2361
 </#if>
 
 <#if w.hasElementsOfType("armor")>
-public net.minecraft.world.item.ArmorItem f_40380_ # ARMOR_MODIFIER_UUID_PER_SLOT
+public net.minecraft.world.item.ArmorItem field_184786_bD # ARMOR_MODIFIER_UUID_PER_SLOT
 </#if>
 
 # Start of user code block custom ATs
