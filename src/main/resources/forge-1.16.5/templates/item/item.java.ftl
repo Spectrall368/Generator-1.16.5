@@ -475,8 +475,8 @@ public class ${name}Item extends <#if data.hasBannerPatterns()>BannerPattern<#el
         builder.putAll(super.getAttributeModifiers(equipmentSlot, stack));
 
         <#if includeMeleeAttributes>
-            builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Item modifier", ${data.damageVsEntity - 1}, AttributeModifier.Operation.ADDITION));
-            builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Item modifier", ${data.attackSpeed - 4}, AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Item modifier", ${data.damageVsEntity - 1}, AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(ATTACK_SPEED_MODIFIER, "Item modifier", ${data.attackSpeed - 4}, AttributeModifier.Operation.ADDITION));
         </#if>
 
         <#list data.attributeModifiers as modifier>
@@ -510,8 +510,8 @@ public class ${name}Item extends <#if data.hasBannerPatterns()>BannerPattern<#el
                 builder = initializeBuilder(builder, defaultModifiers);
                 </#if>
 
-                builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Item modifier", ${data.damageVsEntity - 1}, AttributeModifier.Operation.ADDITION));
-                builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Item modifier", ${data.attackSpeed - 4}, AttributeModifier.Operation.ADDITION));
+                builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(ATTACK_DAMAGE_MODIFIER, "Item modifier", ${data.damageVsEntity - 1}, AttributeModifier.Operation.ADDITION));
+                builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(ATTACK_SPEED_MODIFIER, "Item modifier", ${data.attackSpeed - 4}, AttributeModifier.Operation.ADDITION));
 
                 <#assign currentSlot = "EquipmentSlotType.MAINHAND">
                 <#assign prevIsGlobal = false>
