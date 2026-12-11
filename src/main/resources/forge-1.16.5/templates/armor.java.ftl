@@ -342,7 +342,7 @@ public abstract class ${name}Item extends ArmorItem {
                 <#assign eq = defaultEquipSlot>
                 <#assign defaultModifiers += [modifier]>
             <#else>
-                <#assign eq = modifier.equipmentSlot.getMappedValue(2)>
+                <#assign eq = modifier.equipmentSlot>
                 <#assign otherModifiers += [modifier]>
             </#if>
 
@@ -360,13 +360,13 @@ public abstract class ${name}Item extends ArmorItem {
         if (equipmentSlot == ${defaultEquipSlot}) {
             ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
             builder.putAll(super.getAttributeModifiers(equipmentSlot, stack));
-            builder.put(Attributes.ARMOR, new AttributeModifier(ARMOR_MODIFIER_UUID_PER_SLOT[${defaultEquipSlot}.getIndex()], "Armor modifier", ${defense}, AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.ARMOR, new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor modifier", ${defense}, AttributeModifier.Operation.ADDITION));
 
             <#if hasToughness>
-            builder.put(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(ARMOR_MODIFIER_UUID_PER_SLOT[${defaultEquipSlot}.getIndex()], "Armor toughness", ${data.toughness}, AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor toughness", ${data.toughness}, AttributeModifier.Operation.ADDITION));
             </#if>
             <#if hasKnockbackResistance>
-            builder.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(ARMOR_MODIFIER_UUID_PER_SLOT[${defaultEquipSlot}.getIndex()], "Armor knockback resistance", ${data.knockbackResistance}, AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor knockback resistance", ${data.knockbackResistance}, AttributeModifier.Operation.ADDITION));
             </#if>
 
             <#list modifiers as modifier>
@@ -393,13 +393,13 @@ public abstract class ${name}Item extends ArmorItem {
                 <#if !hasGlobal>
                 builder = initializeBuilder(builder, defaultModifiers);
                 </#if>
-                builder.put(Attributes.ARMOR, new AttributeModifier(ARMOR_MODIFIER_UUID_PER_SLOT[${defaultEquipSlot}.getIndex()], "Armor modifier", ${defense}, AttributeModifier.Operation.ADDITION));
+                builder.put(Attributes.ARMOR, new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor modifier", ${defense}, AttributeModifier.Operation.ADDITION));
 
                 <#if hasToughness>
-                builder.put(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(ARMOR_MODIFIER_UUID_PER_SLOT[${defaultEquipSlot}.getIndex()], "Armor toughness", ${data.toughness}, AttributeModifier.Operation.ADDITION));
+                builder.put(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor toughness", ${data.toughness}, AttributeModifier.Operation.ADDITION));
                 </#if>
                 <#if hasKnockbackResistance>
-                builder.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(ARMOR_MODIFIER_UUID_PER_SLOT[${defaultEquipSlot}.getIndex()], "Armor knockback resistance", ${data.knockbackResistance}, AttributeModifier.Operation.ADDITION));
+                builder.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(ARMOR_MODIFIERS[${defaultEquipSlot}.getIndex()], "Armor knockback resistance", ${data.knockbackResistance}, AttributeModifier.Operation.ADDITION));
                 </#if>
 
                 <#assign currentSlot = defaultEquipSlot>
@@ -409,7 +409,7 @@ public abstract class ${name}Item extends ArmorItem {
                 <#if modifier.equipmentSlot.getUnmappedValue() == "default">
                     <#assign eq = defaultEquipSlot>
                 <#else>
-                    <#assign eq = modifier.equipmentSlot.getMappedValue(2)>
+                    <#assign eq = modifier.equipmentSlot>
                 </#if>
 
                 <#if currentSlot != eq>

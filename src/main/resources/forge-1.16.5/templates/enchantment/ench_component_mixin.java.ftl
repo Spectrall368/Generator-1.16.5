@@ -40,7 +40,7 @@ package ${package}.mixin;
     @Inject(method = "hasBindingCurse", at = @At("RETURN"), cancellable = true)
     private static void hasBindingCurse(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
 		<#list bindingCurse as ench>
-        if (getItemEnchantmentLevel(${JavaModName}Enchantments.${ench.getModElement().getRegistryNameUpper()}.get(), stack) > 0) {
+        if (getEnchantmentLevel(${JavaModName}Enchantments.${ench.getModElement().getRegistryNameUpper()}.get(), stack) > 0) {
             cir.setReturnValue(true);
         }<#sep>else
         </#list>
@@ -51,7 +51,7 @@ package ${package}.mixin;
     @Inject(method = "hasVanishingCurse", at = @At("RETURN"), cancellable = true)
     private static void hasVanishingCurse(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
 		<#list vanishingCurse as ench>
-        if (getItemEnchantmentLevel(${JavaModName}Enchantments.${ench.getModElement().getRegistryNameUpper()}.get(), stack) > 0) {
+        if (getEnchantmentLevel(${JavaModName}Enchantments.${ench.getModElement().getRegistryNameUpper()}.get(), stack) > 0) {
             cir.setReturnValue(true);
         }<#sep>else
         </#list>
@@ -59,7 +59,7 @@ package ${package}.mixin;
     </#if>
 
    @Shadow
-   public static int getItemEnchantmentLevel(Enchantment ench, ItemStack stack) {
+   public static int getEnchantmentLevel(Enchantment ench, ItemStack stack) {
       return -1;
    }
 }

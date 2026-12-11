@@ -78,8 +78,8 @@ public class ${JavaModName}Boat extends BoatEntity {
 	</#if>
 
 	<#if boatsWithCollidesEvent?size gt 0>
-	@Override public void playerTouch(PlayerEntity sourceentity) {
-		super.playerTouch(sourceentity);
+	@Override public void onCollideWithPlayer(PlayerEntity sourceentity) {
+		super.onCollideWithPlayer(sourceentity);
 			<#list boatsWithCollidesEvent as entity>
 			if (getModType() == Type.${entity.getModElement().getRegistryNameUpper()}) {
             <@procedureCode entity.onPlayerCollidesWith, {

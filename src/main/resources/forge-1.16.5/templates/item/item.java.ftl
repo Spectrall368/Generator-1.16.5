@@ -450,7 +450,7 @@ public class ${name}Item extends <#if data.hasBannerPatterns()>BannerPattern<#el
                 <#assign eq = "EquipmentSlotType.MAINHAND">
                 <#assign defaultModifiers += [modifier]>
             <#else>
-                <#assign eq = modifier.equipmentSlot.getMappedValue(2)>
+                <#assign eq = modifier.equipmentSlot>
                 <#assign otherModifiers += [modifier]>
             </#if>
 
@@ -521,7 +521,7 @@ public class ${name}Item extends <#if data.hasBannerPatterns()>BannerPattern<#el
                 <#if modifier.equipmentSlot.getUnmappedValue() == "default">
                     <#assign eq = "EquipmentSlotType.MAINHAND">
                 <#else>
-                    <#assign eq = modifier.equipmentSlot.getMappedValue(2)>
+                    <#assign eq = modifier.equipmentSlot>
                 </#if>
 
                 <#if currentSlot != eq>
