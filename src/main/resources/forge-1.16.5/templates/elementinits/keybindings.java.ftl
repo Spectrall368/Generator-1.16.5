@@ -41,7 +41,7 @@ package ${package}.init;
 	public static final KeyBinding ${keybind.getModElement().getRegistryNameUpper()} = new KeyBinding(
 			"key.${modid}.${keybind.getModElement().getRegistryName()}",
 			<#if keybind.triggerKey?starts_with("MOUSE")>
-				InputConstants.Type.MOUSE, GLFW.GLFW_${keybind.triggerKey},
+				InputMappings.Type.MOUSE, GLFW.GLFW_${keybind.triggerKey},
 			<#else>
 				GLFW.GLFW_KEY_${keybind.triggerKey},
 			</#if>
