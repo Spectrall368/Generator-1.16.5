@@ -105,6 +105,9 @@ public class ${name}Renderer extends <#if humanoid>Biped<#else>Mob</#if>Renderer
 		<#list data.modelLayers as layer>
 		this.addLayer(new LayerRenderer<${name}Entity, ${model}>(this) {
 			final ResourceLocation LAYER_TEXTURE = new ResourceLocation("${modid}:textures/entities/${layer.texture}");
+			<#if layer.model != "Default">
+				final EntityModel LAYER_MODEL = new ${layer.model}();
+			</#if>
 
 			<@javacompress>
 			@Override public void render(MatrixStack poseStack, IRenderTypeBuffer bufferSource, int light,
@@ -119,11 +122,10 @@ public class ${name}Renderer extends <#if humanoid>Biped<#else>Mob</#if>Renderer
 
 				IVertexBuilder vertexConsumer = bufferSource.getBuffer(RenderType.<#if layer.glow>getEyes<#else>getEntityCutoutNoCull</#if>(LAYER_TEXTURE));
 				<#if layer.model != "Default">
-					EntityModel model = new ${layer.model}();
-					this.getEntityModel().copyModelAttributesTo(model);
-					model.setLivingAnimations(entity, limbSwing, limbSwingAmount, partialTicks);
-					model.setRotationAngles(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-					model.render(poseStack, vertexConsumer, light,
+					this.getEntityModel().copyModelAttributesTo(LAYER_MODEL);
+					LAYER_MODEL.setLivingAnimations(entity, limbSwing, limbSwingAmount, partialTicks);
+					LAYER_MODEL.setRotationAngles(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+					LAYER_MODEL.render(poseStack, vertexConsumer, light,
 						<#if layer.disableHurtOverlay>OverlayTexture.NO_OVERLAY<#else>LivingRenderer.getPackedOverlay(entity, 0)</#if>, 1, 1, 1, 1);
 				<#else>
 					this.getEntityModel().render(poseStack, vertexConsumer, light,

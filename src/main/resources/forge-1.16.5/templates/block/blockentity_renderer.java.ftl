@@ -71,18 +71,17 @@ package ${package}.client.renderer.block;
 							break;
 					</#if>
 				}
-				<#if data.enablePitch>
-				if (facing != Direction.UP && facing != Direction.DOWN) {
-					switch (state.get(${name}Block.FACE)) {
-						case FLOOR: break;
-						case WALL:
-							poseStack.rotate(Vector3f.XP.rotationDegrees(90));
-							break;
-						case CEILING:
-							poseStack.rotate(Vector3f.XP.rotationDegrees(180));
-							break;
-					};
-				}
+				<#if data.enablePitch && (data.rotationMode == 1 || data.rotationMode == 3)>
+				switch (state.get(${name}Block.FACE)) {
+					case FLOOR:
+						break;
+					case WALL:
+						poseStack.rotate(Vector3f.XP.rotationDegrees(90));
+						break;
+					case CEILING:
+						poseStack.rotate(Vector3f.XP.rotationDegrees(180));
+						break;
+				};
 				</#if>
 			<#else>
         	    switch (state.get(${name}Block.AXIS)) {

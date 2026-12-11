@@ -17,6 +17,9 @@ minecraft {
 
     runs {
         client {
+            if (file("src/main/resources/${modid}.mixins.json").exists())
+                arg '-mixin.config=${modid}.mixins.json'
+
             def mcreatorJvmOptions = System.getenv('MCREATOR_JVM_OPTIONS')
             if (mcreatorJvmOptions) {
                 jvmArgs += mcreatorJvmOptions.split("\\s+").findAll { it.trim() }.toList()
@@ -37,6 +40,14 @@ minecraft {
                     source sourceSets.main
                 }
             }
+        }
+    }
+}
+
+if (file("src/main/resources/${modid}.mixins.json").exists()) {
+    tasks.jar {
+        manifest {
+            attributes['MixinConfigs'] = "${modid}.mixins.json"
         }
     }
 }

@@ -41,11 +41,11 @@ package ${package}.init;
 	public static final KeyBinding ${keybind.getModElement().getRegistryNameUpper()} = new KeyBinding(
 			"key.${modid}.${keybind.getModElement().getRegistryName()}",
 			<#if keybind.triggerKey?starts_with("MOUSE")>
-				InputConstants.Type.MOUSE, GLFW.GLFW_${generator.map(keybind.triggerKey, "keybuttons")},
+				InputConstants.Type.MOUSE, GLFW.GLFW_${keybind.triggerKey},
 			<#else>
-				GLFW.GLFW_KEY_${generator.map(keybind.triggerKey, "keybuttons")},
+				GLFW.GLFW_KEY_${keybind.triggerKey},
 			</#if>
-			"key.categories.${keybind.keyBindingCategoryKey}");
+			"key.category.${modid}.${keybind.keyBindingCategoryKey}");
     </#list>
 
 	<#list keybinds as keybind>

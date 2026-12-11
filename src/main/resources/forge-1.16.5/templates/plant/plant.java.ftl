@@ -55,13 +55,13 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 
 	public ${name}Block() {
 		super(<#if data.plantType == "normal">
-		${generator.map(data.suspiciousStewEffect, "effects")}, ${data.suspiciousStewDuration},
+		${data.suspiciousStewEffect!"Effects.SATURATION"}, ${data.suspiciousStewDuration},
 		<#elseif data.plantType == "sapling">
 		new ${name}TreeGrower(),
 		</#if>
 		AbstractBlock.Properties.create(Material.PLANTS
-		<#if generator.map(data.colorOnMap, "mapcolors") != "DEFAULT">
-		, MaterialColor.${generator.map(data.colorOnMap, "mapcolors")}
+		<#if (data.colorOnMap!"DEFAULT") != "DEFAULT">
+		, MaterialColor.${data.colorOnMap}
 		</#if>)
 		<#if data.plantType == "growapable" || data.plantType == "sapling" || data.forceTicking>
 		.tickRandomly()
@@ -96,7 +96,7 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 		.jumpFactor(${data.jumpFactor}f)
 		</#if>
 		<#if data.luminance != 0>
-		.setLightLevel(s -> ${data.luminance})
+		.setLightLevel(state -> ${data.luminance})
 		</#if>
 		<#if data.isSolid>
 			.notSolid()
@@ -177,9 +177,9 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 	}
 	</#if>
 
-	<#if generator.map(data.aiPathNodeType, "pathnodetypes") != "DEFAULT">
+	<#if data.aiPathNodeType != "DEFAULT">
 	@Override public PathNodeType getAiPathNodeType(BlockState state, IBlockReader world, BlockPos pos, MobEntity entity) {
-		return PathNodeType.${generator.map(data.aiPathNodeType, "pathnodetypes")};
+		return PathNodeType.${data.aiPathNodeType};
 	}
 	</#if>
 
@@ -283,9 +283,9 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 		}
 	</#if>
 
-	<#if !(data.growapableSpawnType == "Plains" && (data.plantType == "normal" || data.plantType == "sapling"))>
+	<#if !(data.growapableSpawnType.getUnmappedValue() == "Plains" && (data.plantType == "normal" || data.plantType == "sapling"))><#-- If no placingCondition or canBePlacedOn block list is specified, we emulate plant type placement logic -->
 	@Override public PlantType getPlantType(IBlockReader world, BlockPos pos) {
-		return PlantType.${generator.map(data.growapableSpawnType, "planttypes")};
+		return PlantType.${data.growapableSpawnType};
 	}
 	</#if>
 
@@ -436,7 +436,7 @@ public class ${name}Block extends ${getPlantClass(data.plantType)}Block <#if int
 	<#if (blockList?size > 1) && condition>(</#if>
 	<#list blockList as canBePlacedOn>
 	<#if canBePlacedOn.getUnmappedValue().startsWith("TAG:")>
-	groundState.isIn(BlockTags.createOptional(new ResourceLocation("${canBePlacedOn.getUnmappedValue().replace("TAG:", "").replace("mod:", modid + ":")}")))
+	groundState.isIn(BlockTags.createOptional(new ResourceLocation("${canBePlacedOn.asTagEntry()}")))
 	<#elseif canBePlacedOn.getMappedValue(1).startsWith("#")>
 	groundState.isIn(BlockTags.createOptional(new ResourceLocation("${canBePlacedOn.getMappedValue(1)?remove_beginning("#")}")))
 	<#else>

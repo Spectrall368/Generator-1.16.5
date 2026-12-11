@@ -48,9 +48,8 @@ public class ${name}Structure extends ${JavaModName}StructureBase {
         super("${registryname}");
     }
 
-    @Override
-    public GenerationStage.Decoration getDecorationStage() {
-        return GenerationStage.Decoration.${generator.map(data.generationStep, "generationsteps")};
+    @Override public GenerationStage.Decoration getDecorationStage() {
+        return GenerationStage.Decoration.${data.generationStep};
     }
 
     <#if data.restrictionBiomes?has_content && !cond>
@@ -83,20 +82,17 @@ public class ${name}Structure extends ${JavaModName}StructureBase {
 	}
 	</#if>
 
-    @Override
-    public StructureSeparationSettings getStructureFeatureConfiguration() {
+    @Override public StructureSeparationSettings getStructureFeatureConfiguration() {
         return new StructureSeparationSettings(${data.spacing}, ${data.separation}, ${thelper.randompositiveint(registryname)});
     }
 
     <#if data.terrainAdaptation != "none">
-    @Override
-    public boolean isSurroundedByLand() {
+    @Override public boolean isSurroundedByLand() {
         return true;
     }
 	</#if>
 
-    @Override
-    public StructureFeature<?, ?> configuredFeature() {
+    @Override public StructureFeature<?, ?> configuredFeature() {
         return ${JavaModName}Structures.${REGISTRYNAME}.get().withConfiguration(INSTANCE);
     }
 }

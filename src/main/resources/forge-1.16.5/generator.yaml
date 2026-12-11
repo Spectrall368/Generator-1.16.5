@@ -87,20 +87,20 @@ base_templates:
       - "${w.getGElementsOfType('gamerule')?filter(e -> e.type.equals('Number') || e.type.equals('Logic'))?size != 0}"
       - "${w.hasElementsOfType('structure')}"
       - "${w.hasElementsOfType('villagerprofession')}"
-      - "${w.getGElementsOfType('block')?filter(e -> e.isSign())?size != 0}"
       - "${w.hasElementsOfType('feature')}"
+      - "${w.hasElementsOfType('armor')}"
+  - template: modbase/mixin.json.ftl
+    writer: json
+    condition_any:
+      - "${w.getGElementsOfType('block')?filter(e -> e.isSign())?size != 0}"
+      - "${w.getGElementsOfType('enchantment')?filter(e -> e.effectsxml?contains('ench_component_prevent_armor_change') || e.effectsxml?contains('ench_component_prevent_equipment_drop'))?size != 0}"
+      - "${w.getGElementsOfType('dimension')?filter(e -> e.enableCustomSkyboxTextures || e.enableCustomSunMoonTextures)?size != 0}"
+    name: "@RESROOT/@modid.mixins.json"
   - template: elementinits/dispensebehaviors.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameDispenseBehaviors.java"
     condition_any:
       - "${w.getGElementsOfType('itemextension')?filter(e -> e.hasDispenseBehavior)?size != 0}"
       - "${w.hasElementsOfType('specialentity')}"
-  - template: elementinits/features.java.ftl
-    writer: java
-    condition_any:
-      - "${w.getGElementsOfType('block')?filter(e -> e.generateFeature)?size != 0}"
-      - "${w.getGElementsOfType('plant')?filter(e -> e.generateFeature)?size != 0}"
-      - "${w.hasElementsOfType('feature')}"
-    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameFeatures.java"
   - template: feature/feature_utils.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/world/features/@JavaModNameFeatureUtils.java"
     condition: ${w.hasElementsOfType('feature')}

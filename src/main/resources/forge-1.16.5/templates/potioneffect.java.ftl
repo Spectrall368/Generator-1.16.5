@@ -31,6 +31,7 @@
 <#-- @formatter:off -->
 <#include "mcitems.ftl">
 <#include "procedures.java.ftl">
+<#include "triggers.java.ftl">
 package ${package}.potion;
 
 <@javacompress>
@@ -128,15 +129,6 @@ public class ${name}MobEffect extends Effect {
 }
 </@javacompress>
 <#-- @formatter:on -->
-<#function getAttributeOperation operation>
-	<#if operation == "ADD_VALUE">
-		<#return "ADDITION">
-	<#elseif operation == "ADD_MULTIPLIED_BASE">
-		<#return "MULTIPLY_BASE">
-	<#else>
-		<#return "MULTIPLY_TOTAL">
-	</#if>
-</#function>
 <#macro startedContext>
 <#if data.onAddedSound?has_content && data.onAddedSound.getMappedValue()?has_content>
     entity.world.playSound(null, entity.getPosX(), entity.getPosY(), entity.getPosZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("${data.onAddedSound}")), entity.getSoundCategory(), 1.0F, 1.0F);

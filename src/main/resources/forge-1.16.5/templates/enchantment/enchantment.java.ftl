@@ -29,7 +29,7 @@
 -->
 
 <#-- @formatter:off -->
-<#include "mcitems.ftl">
+<#include "../mcitems.ftl">
 <#assign supportedItems = w.filterBrokenReferences(data.supportedItems)>
 <#assign incompatibleEnchantments = w.filterBrokenReferences(data.incompatibleEnchantments)>
 <#macro weightToRarity weight>
@@ -39,6 +39,24 @@
 	<#else>COMMON
 	</#if>
 </#macro>
+<#assign effectStatements = effectcode?split(";")>
+<#assign mobStatements = []>
+<#assign blockStatements = []>
+
+<#list effectStatements as stmt>
+	<#assign trimmed = stmt?trim>
+	<#if trimmed?has_content>
+		<#if trimmed?contains("ExpToDrop")>
+			<#assign blockStatements = blockStatements + [trimmed]>
+		<#else>
+			<#assign mobStatements = mobStatements + [trimmed]>
+		</#if>
+	</#if>
+</#list>
+
+<#assign effectcodeMob = mobStatements?join(";") + (mobStatements?has_content)?then(";", "")>
+<#assign effectcodeBlock = blockStatements?join(";") + (blockStatements?has_content)?then(";", "")>
+
 package ${package}.enchantment;
 
 public class ${name}Enchantment extends Enchantment {
@@ -62,7 +80,7 @@ public class ${name}Enchantment extends Enchantment {
 		</#if>
 
 	public ${name}Enchantment() {
-		this(${generator.map(data.supportedSlots, "equipmentslots")});
+		this(${data.supportedSlots.getMappedValue(2)});
 	}
 
 	private ${name}Enchantment(EquipmentSlotType... slots) {
@@ -121,6 +139,24 @@ public class ${name}Enchantment extends Enchantment {
 	@Override public boolean canVillagerTrade() {
 		return false;
 	}
+	</#if>
+
+    <#if effectblocks?size != 0>
+		<#if data.effectsxml?contains('ench_component_mob_experience')>
+		public static void onMobExperienceDrop(ItemStack stack, LivingExperienceDropEvent event) {
+            if (EnchantmentHelper.getEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack) > 0) {
+                ${effectcodeMob}
+            }
+		}
+		</#if>
+
+		<#if data.effectsxml?contains('ench_component_block_experience')>
+		public static void onBlockExperienceDrop(ItemStack stack, BlockEvent.BreakEvent event) {
+            if (EnchantmentHelper.getEnchantmentLevel(${JavaModName}Enchantments.${REGISTRYNAME}.get(), stack) > 0) {
+                ${effectcodeBlock}
+            }
+		}
+		</#if>
 	</#if>
 }
 <#-- @formatter:on -->

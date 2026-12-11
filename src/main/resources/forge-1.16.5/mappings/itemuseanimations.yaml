@@ -1,0 +1,8 @@
+_default: UseAction.NONE
+none: UseAction.NONE
+eat: UseAction.EAT
+drink: UseAction.DRINK
+block: UseAction.BLOCK
+bow: UseAction.BOW
+spear: UseAction.SPEAR
+crossbow: UseAction.CROSSBOW

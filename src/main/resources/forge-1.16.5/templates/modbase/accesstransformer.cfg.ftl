@@ -22,8 +22,8 @@ public-f net.minecraft.world.gen.FlatGenerationSettings field_202247_j #STRUCTUR
 public-f net.minecraft.world.gen.settings.DimensionStructuresSettings field_236193_d_ #structures
 </#if>
 
-<#if w.getGElementsOfType('block')?filter(e -> e.isSign())?size != 0>
-public-f net.minecraft.tileentity.TileEntityType field_223046_I # validBlocks
+<#if w.hasElementsOfType("armor")>
+public net.minecraft.world.item.ArmorItem f_40380_ # ARMOR_MODIFIER_UUID_PER_SLOT
 </#if>
 
 # Start of user code block custom ATs

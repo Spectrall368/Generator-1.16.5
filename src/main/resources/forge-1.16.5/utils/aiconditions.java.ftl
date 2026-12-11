@@ -22,7 +22,7 @@
 			        double z = ${name}Entity.this.getPosZ();
 			        Entity entity = ${name}Entity.this;
 			        World world = ${name}Entity.this.world;
-                	return super.shouldContinueExecuting() && <@procedureOBJToConditionCode conditions[0]/>;
+					return super.shouldContinueExecuting() && <@procedureOBJToConditionCode conditions[1]/>;
                 }
                 </#if>
 			<#if includeBractets>}</#if>

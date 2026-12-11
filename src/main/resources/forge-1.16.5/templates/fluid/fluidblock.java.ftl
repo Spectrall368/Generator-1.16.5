@@ -36,12 +36,12 @@ public class ${name}Block extends FlowingFluidBlock {
 	public ${name}Block() {
 		super(() -> (FlowingFluid) ${JavaModName}Fluids.${REGISTRYNAME}.get(),
 			AbstractBlock.Properties.create(Material.${data.type}
-			<#if generator.map(data.colorOnMap, "mapcolors") != "DEFAULT">
-			, MaterialColor.${generator.map(data.colorOnMap, "mapcolors")}
+			<#if (data.colorOnMap!"DEFAULT") != "DEFAULT">
+			, MaterialColor.${data.colorOnMap}
 			</#if>)
 			.hardnessAndResistance(${data.resistance}f)
 			<#if data.emissiveRendering>.setNeedsPostProcessing((bs, br, bp) -> true).setEmmisiveRendering((bs, br, bp) -> true)</#if>
-			<#if data.luminance != 0>.setLightLevel(s -> ${data.luminance})</#if>
+			<#if data.luminance != 0>.setLightLevel(state -> ${data.luminance})</#if>
 		);
 	}
 

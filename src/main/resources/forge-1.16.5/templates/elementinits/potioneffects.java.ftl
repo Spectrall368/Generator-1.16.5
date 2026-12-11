@@ -51,7 +51,7 @@ package ${package}.init;
         <@javacompress>
         LivingEntity entity = event.getEntityLiving();
 		<#list mobHurt as effect>
-		if (entity.isPotionActive(${JavaModName}MobEffects.${effect.getModElement().getRegistryNameUpper()}.get())) {
+		if (entity.isPotionActive(${effect.getModElement().getRegistryNameUpper()}.get())) {
 			<@procedureCode effect.onMobHurt, {
 				"x": "entity.getPosX()",
 				"y": "entity.getPosY()",
@@ -73,7 +73,7 @@ package ${package}.init;
         <@javacompress>
         LivingEntity entity = event.getEntityLiving();
 		<#list mobRemoved as effect>
-		if (entity.isPotionActive(${JavaModName}MobEffects.${effect.getModElement().getRegistryNameUpper()}.get())) {
+		if (entity.isPotionActive(${effect.getModElement().getRegistryNameUpper()}.get())) {
 	        <@procedureCode effect.onMobRemoved, {
 				"x": "entity.getPosX()",
 				"y": "entity.getPosY()",

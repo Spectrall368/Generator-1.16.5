@@ -47,14 +47,14 @@ package ${package}.client.screens;
 	</#list>
 
 	@SubscribeEvent(priority = EventPriority.${data.priority})
-	<#if generator.map(data.overlayTarget, "screens") == "Ingame">
+	<#if data.overlayTarget == "Ingame">
         public static void eventHandler(RenderGameOverlayEvent.Post event) {
             if (event.getType() == RenderGameOverlayEvent.ElementType.HELMET) {
 		int w = event.getWindow().getScaledWidth();
             	int h = event.getWindow().getScaledHeight();
 	<#else>
         public static void eventHandler(GuiScreenEvent.DrawScreenEvent.Post event) {
-            if (event.getGui() instanceof ${generator.map(data.overlayTarget, "screens")}) {
+		if (event.getGui() instanceof ${data.overlayTarget}) {
                 int w = event.getGui().width;
                 int h = event.getGui().height;
 	</#if>

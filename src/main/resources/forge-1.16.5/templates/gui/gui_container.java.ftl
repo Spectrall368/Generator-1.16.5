@@ -83,7 +83,7 @@ public class ${name}Menu extends Container implements ${JavaModName}Menus.MenuAc
 
 		<#if data.type == 1>
 			if (pos != null) {
-				if (extraData.readableBytes() == 1) { // bound to item
+				if (extraData.readableBytes() == 1) { <#-- bound to item, GUI opened by item ME internal logic -->
 					byte hand = extraData.readByte();
 					ItemStack itemstack = hand == 0 ? this.entity.getHeldItemMainhand() : this.entity.getHeldItemOffhand();
 					this.boundItemMatcher = () -> itemstack == (hand == 0 ? this.entity.getHeldItemMainhand() : this.entity.getHeldItemOffhand());
@@ -91,15 +91,15 @@ public class ${name}Menu extends Container implements ${JavaModName}Menus.MenuAc
 						this.internal = capability;
 						this.bound = true;
 					});
-				} else if (extraData.readableBytes() > 1) { // bound to entity
-					extraData.readByte(); // drop padding
+				} else if (extraData.readableBytes() > 1) { <#-- bound to entity, GUI opened by entity ME internal logic -->
+					extraData.readByte(); <#-- drop padding byte -->
 					boundEntity = world.getEntityByID(extraData.readVarInt());
 					if(boundEntity != null)
 						boundEntity.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null).ifPresent(capability -> {
 							this.internal = capability;
 							this.bound = true;
 						});
-				} else { // might be bound to block
+				} else { <#-- if we find container block at pos, we bind to it in all cases -->
 					boundBlockEntity = this.world.getTileEntity(pos);
 					if (boundBlockEntity != null)
 						boundBlockEntity.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null).ifPresent(capability -> {
@@ -154,7 +154,7 @@ public class ${name}Menu extends Container implements ${JavaModName}Menus.MenuAc
 							<#elseif component.inputLimit.toString()?has_content>
 								@Override public boolean isItemValid(ItemStack stack) {
 									<#if component.inputLimit.getUnmappedValue().startsWith("TAG:")>
-										<#assign tag = "\"" + component.inputLimit.getUnmappedValue().replace("TAG:", "").replace("mod:", modid + ":") + "\"">
+										<#assign tag = "\"" + component.inputLimit.asTagEntry() + "\"">
 										return stack.getItem().isIn(ItemTags.createOptional(new ResourceLocation(${tag})));
 									<#else>
 										return ${mappedMCItemToItem(component.inputLimit)} == stack.getItem();

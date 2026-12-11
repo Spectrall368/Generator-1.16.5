@@ -36,7 +36,7 @@ public class ${name}PortalBlock extends NetherPortalBlock {
 
 	public ${name}PortalBlock() {
 		super(AbstractBlock.Properties.create(Material.PORTAL).doesNotBlockMovement().tickRandomly()
-				.hardnessAndResistance(-1.0F).sound(SoundType.GLASS).setLightLevel(s -> ${data.portalLuminance}).noDrops());
+				.hardnessAndResistance(-1.0F).sound(SoundType.GLASS).setLightLevel(state -> ${data.portalLuminance}).noDrops());
 	}
 
 	@Override public void randomTick(BlockState blockstate, ServerWorld world, BlockPos pos, Random random) {
@@ -87,7 +87,7 @@ public class ${name}PortalBlock extends NetherPortalBlock {
 			world.addParticle(${data.portalParticles}, px, py, pz, vx, vy, vz);
 		}
 
-		<#if data.portalSound.toString()?has_content>
+		<#if data.portalSound?? && data.portalSound.toString()?has_content>
 		if (random.nextInt(110) == 0)
 			world.playSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
 					ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("${data.portalSound}")), SoundCategory.BLOCKS, 0.5f, random.nextFloat() * 0.4F + 0.8F, false);

@@ -11,7 +11,7 @@ new MegaPineFoliagePlacer(FeatureSpread.func_242252_a(0), FeatureSpread.func_242
 <#else>
 <@simpleTrunkPlacer "minecraft:giant_trunk_placer" field$base_height field$height_variation_a field$height_variation_b/>, <@twoLayersFeatureSize limit=1 lower_size=1 upper_size=2/>
 </#if>)<#if field$force_dirt == "TRUE">.setMaxWaterDepth(0)</#if>
-<#if field$ignore_vines == "TRUE">.setIgnoreVines()</#if>.setDecorators(ImmutableList.of(<#list input_list$decorator as decorator>${decorator}<#sep>,</#list>)).build()
+<#if field$ignore_vines == "TRUE">.setIgnoreVines()</#if>.setDecorators(ImmutableArrays.asList(<#list input_list$decorator as decorator>${decorator}<#sep>,</#list>)).build()
 $
 world.setBlockState(new BlockPos(origin.getX(), origin.getY() - 1, origin.getZ()), ${toStatetoFeatureState(input$dirt)}, 3);
 $

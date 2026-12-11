@@ -265,8 +265,8 @@ public class ${name}Screen extends ContainerScreen<${name}Menu> implements ${Jav
 		super.init(minecraft, width, height);
 
 		<#list textFields as component>
-			${component.getName()} = new TextFieldWidget(this.font, this.guiLeft + ${component.gx(data.width) + 1}, this.guiTop + ${component.gy(data.height) + 1},
-			${component.width - 2}, ${component.height - 2}, new TranslationTextComponent("gui.${modid}.${registryname}.${component.getName()}"));
+			${component.getName()} = new TextFieldWidget(this.font, this.guiLeft + ${component.gx(data.width)}, this.guiTop + ${component.gy(data.height)},
+			${component.width}, ${component.height}, new TranslationTextComponent("gui.${modid}.${registryname}.${component.getName()}"));
 			${component.getName()}.setMaxStringLength(8192);
 			${component.getName()}.setResponder(content -> {
 				if (!menuStateUpdateActive)
@@ -343,7 +343,7 @@ public class ${name}Screen extends ContainerScreen<${name}Menu> implements ${Jav
 							container.sendMenuStateUpdate(entity, 2, "${component.getName()}", this.getValue(), false);
 						<#if hasProcedure(component.whenSliderMoves)>
 							${JavaModName}.PACKET_HANDLER.sendToServer(new ${name}SliderMessage(${slid}, x, y, z, this.getValue()));
-							${name}SliderMessage.handleSliderAction(entity, ${btid}, x, y, z, this.getValue());
+							${name}SliderMessage.handleSliderAction(entity, ${slid}, x, y, z, this.getValue());
 						</#if>
 					}
 				};

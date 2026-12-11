@@ -118,8 +118,8 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 
 	<#macro blockProperties>
 	    AbstractBlock.Properties.create(Material.${blockSetType}
-		<#if generator.map(data.colorOnMap, "mapcolors") != "DEFAULT">
-		    , MaterialColor.${generator.map(data.colorOnMap, "mapcolors")}
+		<#if (data.colorOnMap!"DEFAULT") != "DEFAULT">
+		    , MaterialColor.${data.colorOnMap}
 		</#if>)
 		<#if data.isCustomSoundType>
 			.sound(new ForgeSoundType(1.0f, 1.0f,
@@ -314,7 +314,8 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	}
 	</#if>
 
-	<#if data.connectedSides>
+	<#-- Connected sides skip all faces touching the same block, which only renders correctly on full cube geometry -->
+	<#if data.connectedSides && (!data.blockBase?has_content || data.blockBase == "Leaves")>
 	@Override public boolean isSideInvisible(BlockState state, BlockState adjacentBlockState, Direction side) {
 		return adjacentBlockState.getBlock() == this ? true : super.isSideInvisible(state, adjacentBlockState, side);
 	}
@@ -366,11 +367,14 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	}
 
 	@Override public BlockState getStateForPlacement(BlockItemUseContext context) {
+		BlockState state = super.getStateForPlacement(context);
+		if (state == null) return null;
+
 		<#if data.isWaterloggable>
 		boolean flag = context.getWorld().getFluidState(context.getPos()).getFluid() == Fluids.WATER;
 		</#if>
 		<#if data.rotationMode != 3>
-		return super.getStateForPlacement(context)
+		return state
 			<#if data.rotationMode == 1>
 			    <#if data.enablePitch>
 			    .with(FACE, faceForDirection(context.getNearestLookingDirection()))
@@ -389,7 +393,7 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 			</#if>;
 		<#elseif data.rotationMode == 3>
 	    if (context.getFace().getAxis() == Direction.Axis.Y)
-	        return super.getStateForPlacement(context)
+	        return state
 	    		<#if data.enablePitch>
 	    		    .with(FACE, context.getFace().getOpposite() == Direction.UP ? AttachFace.CEILING : AttachFace.FLOOR)
 	    		    .with(FACING, context.getPlacementHorizontalFacing())
@@ -401,7 +405,7 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	    		.with(WATERLOGGED, flag)
 	    		</#if>;
 
-	    return super.getStateForPlacement(context)
+	    return state
 	    	<#if data.enablePitch>
 	    	    .with(FACE, AttachFace.WALL)
 	    	</#if>
@@ -572,9 +576,9 @@ public class ${getClassName()}Block extends ${getBlockClass(data.blockBase)}
 	}
 	</#if>
 
-	<#if generator.map(data.aiPathNodeType, "pathnodetypes") != "DEFAULT">
+	<#if data.aiPathNodeType != "DEFAULT">
 	@Override public PathNodeType getAiPathNodeType(BlockState state, IBlockReader world, BlockPos pos, MobEntity entity) {
-		return PathNodeType.${generator.map(data.aiPathNodeType, "pathnodetypes")};
+		return PathNodeType.${data.aiPathNodeType};
 	}
 	</#if>
 

@@ -50,7 +50,7 @@ public class ${name}Command {
 }
 <#macro commandRegistrationCode>
 	event.getDispatcher().register(Commands.literal("${data.commandName}")
-		<#if data.permissionLevel != "No requirement">.requires(s -> s.hasPermissionLevel(${data.permissionLevel}))</#if>
+		<#if data.permissionLevel != "No requirement">.requires(source -> source.hasPermissionLevel(${data.permissionLevel}))</#if>
 		${argscode}
 	);
 </#macro>

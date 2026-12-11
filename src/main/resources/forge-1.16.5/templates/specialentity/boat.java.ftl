@@ -29,7 +29,10 @@
 -->
 
 <#-- @formatter:off -->
+<#include "../procedures.java.ftl">
 package ${package}.entity;
+<#assign boatsWithTickEvent = specialentities?filter(e -> hasProcedure(e.onTickUpdate))>
+<#assign boatsWithCollidesEvent = specialentities?filter(e -> hasProcedure(e.onPlayerCollidesWith))>
 
 import net.minecraft.network.datasync.DataParameter;
 
@@ -57,8 +60,48 @@ public class ${JavaModName}Boat extends BoatEntity {
 		return NetworkHooks.getEntitySpawningPacket(this);
 	}
 
+	<#if boatsWithTickEvent?size gt 0>
+	@Override public void tick() {
+		super.tick();
+			<#list boatsWithTickEvent as entity>
+			if (getModType() == Type.${entity.getModElement().getRegistryNameUpper()}) {
+			<@procedureCode entity.onTickUpdate, {
+				"x": "this.getPosX()",
+				"y": "this.getPosY()",
+				"z": "this.getPosZ()",
+				"entity": "this",
+				"world": "this.world"
+			}/>
+			}<#sep>else
+			</#list>
+	}
+	</#if>
+
+	<#if boatsWithCollidesEvent?size gt 0>
+	@Override public void playerTouch(PlayerEntity sourceentity) {
+		super.playerTouch(sourceentity);
+			<#list boatsWithCollidesEvent as entity>
+			if (getModType() == Type.${entity.getModElement().getRegistryNameUpper()}) {
+            <@procedureCode entity.onPlayerCollidesWith, {
+				"x": "this.getPosX()",
+				"y": "this.getPosY()",
+				"z": "this.getPosZ()",
+                "entity": "this",
+                "sourceentity": "sourceentity",
+                "world": "this.world"
+            }/>
+			}<#sep>else
+			</#list>
+	}
+	</#if>
+
 	@Override public ITextComponent getDisplayName() {
 		return new TranslationTextComponent("entity.minecraft.boat");
+	}
+
+	@Override protected void registerData() {
+		super.registerData();
+		this.dataManager.register(DATA_ID_TYPE, Type.${specialentities[0].getModElement().getRegistryNameUpper()}.ordinal());
 	}
 
 	@Override public Item getItemBoat() {
@@ -70,11 +113,6 @@ public class ${JavaModName}Boat extends BoatEntity {
 		    default:
 		        return Items.AIR;
 		}
-	}
-
-	@Override protected void registerData() {
-		super.registerData();
-		this.dataManager.register(DATA_ID_TYPE, Type.${specialentities[0].getModElement().getRegistryNameUpper()}.ordinal());
 	}
 
 	@Override protected void writeAdditional(CompoundNBT compound) {
@@ -98,16 +136,14 @@ public class ${JavaModName}Boat extends BoatEntity {
 	public static enum Type {
         <@javacompress>
             <#list specialentities as entity>
-                ${entity.getModElement().getRegistryNameUpper()}(Blocks.OAK_PLANKS, "${entity.getModElement().getRegistryName()}")<#sep>,
+                ${entity.getModElement().getRegistryNameUpper()}("${entity.getModElement().getRegistryName()}")<#sep>,
             </#list>;
         </@javacompress>
 
         private final String name;
-        private final Block planks;
 
-        private Type(Block block, String name) {
+        private Type(String name) {
             this.name = name;
-            this.planks = block;
         }
 
         public String getName() {
@@ -115,7 +151,7 @@ public class ${JavaModName}Boat extends BoatEntity {
         }
 
         public Block getPlanks() {
-            return planks;
+            return Blocks.OAK_PLANKS;
         }
 
         public String toString() {

@@ -52,8 +52,7 @@ package ${package}.world.teleporter;
 
 	${mcc.getMethod("net.minecraft.world.Teleporter", "getExistingPortal", "BlockPos", "boolean")
 		.replace("PointOfInterestType.NETHER_PORTAL", "poi")
-		.replace("TicketType.PORTAL", "CUSTOM_PORTAL")
-		.replace("Blocks.NETHER_PORTAL", JavaModName + "Blocks." + REGISTRYNAME + "_PORTAL.get()")}
+		.replace("TicketType.PORTAL", "CUSTOM_PORTAL")}
 
 	${mcc.getMethod("net.minecraft.world.Teleporter", "makePortal", "BlockPos", "Direction.Axis")
 		.replace("Blocks.OBSIDIAN", mappedBlockToBlock(data.portalFrame)?string)
