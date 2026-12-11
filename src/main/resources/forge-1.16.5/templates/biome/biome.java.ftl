@@ -208,7 +208,7 @@ public class ${name}Biome {
                     new MegaPineFoliagePlacer(FeatureSpread.func_242252_a(0), FeatureSpread.func_242252_a(0), FeatureSpread.func_242253_a(13, 4)),
 		    new GiantTrunkPlacer(${ct?then([data.minHeight, 32]?min, 13)}, 2, 14),
                     new TwoLayerFeature(1, 1, 2)))
-                    .setDecorators(ImmutableArrays.asList(new AlterGroundTreeDecorator(new SimpleBlockStateProvider(Blocks.PODZOL.getDefaultState()))))
+                    .setDecorators(ImmutableList.of(new AlterGroundTreeDecorator(new SimpleBlockStateProvider(Blocks.PODZOL.getDefaultState()))))
                     <#if data.hasVines() || data.hasFruits()>
                     	<@vinesAndFruits/>
                     </#if>
@@ -297,7 +297,7 @@ public class ${name}Biome {
     </#if>
 }
 <#macro vinesAndFruits>
-.setDecorators(ImmutableArrays.asList(
+.setDecorators(ImmutableList.of(
 	<#if data.hasVines()>
 		${name}LeaveDecorator.INSTANCE,
 		${name}TrunkDecorator.INSTANCE
