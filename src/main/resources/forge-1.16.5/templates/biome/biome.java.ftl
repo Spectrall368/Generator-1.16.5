@@ -261,7 +261,7 @@ public class ${name}Biome {
         <#list data.spawnEntries as spawnEntry>
 		<#assign entity = spawnEntry.entity.getMappedValue(1)!"null">
 		<#if entity != "null">
-		mobSpawnInfo.withSpawner(${generator.map(spawnEntry.spawnType, "mobspawntypes")},
+		mobSpawnInfo.withSpawner(${spawnEntry.spawnType},
 			new MobSpawnInfo.Spawners(${entity}, ${spawnEntry.weight}, ${spawnEntry.minGroup}, ${spawnEntry.maxGroup}));
 		</#if>
         </#list>

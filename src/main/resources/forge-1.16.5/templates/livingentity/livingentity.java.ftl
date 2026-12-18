@@ -74,7 +74,7 @@ public class ${name}Entity extends ${extendsClass}Entity <#if interfaces?size gt
 	    if (SPAWN_BIOMES.contains(event.getName()))
 	    </#if>
 
-		event.getSpawns().getSpawner(${generator.map(data.mobSpawningType, "mobspawntypes")}).add(new MobSpawnInfo.Spawners(${JavaModName}Entities.${REGISTRYNAME}.get(), ${data.spawningProbability},
+		event.getSpawns().getSpawner(${data.mobSpawningType}).add(new MobSpawnInfo.Spawners(${JavaModName}Entities.${REGISTRYNAME}.get(), ${data.spawningProbability},
 			${data.minNumberOfMobsPerGroup}, ${data.maxNumberOfMobsPerGroup}));
 	}
 	</#if>
