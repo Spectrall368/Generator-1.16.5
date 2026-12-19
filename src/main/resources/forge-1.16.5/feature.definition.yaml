@@ -4,6 +4,10 @@ templates:
 
 # Templates for custom structure feature
 global_templates:
+  - template: feature/feature_utils.java.ftl
+    writer: java
+    name: "@SRCROOT/@BASEPACKAGEPATH/world/features/@JavaModNameFeatureUtils.java"
+    hidden: true
   - template: feature/structure_feature.java.ftl
     writer: java
     condition: "${w.getElementsOfType('feature')?filter(e -> e.getMetadata('has_nbt_structure')??)?size != 0}"
