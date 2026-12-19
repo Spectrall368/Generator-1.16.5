@@ -414,7 +414,6 @@ public class ${name}Item extends FishingRodItem {
     </#if>
 </#macro>
 
-
 <#macro commonMethods>
 	<#if data.stayInGridWhenCrafting>
 		@Override public boolean hasContainerItem() {
