@@ -165,14 +165,14 @@ package ${package}.init;
 	<#if noteBlockInstrument?size != 0>
 	@Mod.EventBusSubscriber public static class BlocksHandler {
         @SubscribeEvent public static void onNoteBlockPlay(NoteBlockEvent.Play event) {
-            <#compress>
+            <@javacompress>
             Block below = event.getWorld().getBlockState(event.getPos().down()).getBlock();
             <#list noteBlockInstrument as block>
             if (below == ${block.getModElement().getRegistryNameUpper()}.get()) {
                 event.setInstrument(${block.noteBlockInstrument});
             }<#sep>else
             </#list>
-            </#compress>
+            </@javacompress>
         }
     }
 	</#if>
