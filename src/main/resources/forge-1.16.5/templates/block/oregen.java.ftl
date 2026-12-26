@@ -89,24 +89,6 @@ public class ${name}Feature extends OreFeature {
 		return CONFIGURED_FEATURE;
 	}
 
-	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD) public static class ${name}FeatureRuleTest extends RuleTest {
-		static final ${name}FeatureRuleTest INSTANCE = new ${name}FeatureRuleTest();
-	  	private static final Codec<${name}FeatureRuleTest> CODEC = Codec.unit(() -> INSTANCE);
-		private static final IRuleTestType<${name}FeatureRuleTest> CUSTOM_MATCH = () -> CODEC;
-
-		@SubscribeEvent public static void init(FMLCommonSetupEvent event) {
-			Registry.register(Registry.RULE_TEST, new ResourceLocation("${modid}:${registryname}_match"), CUSTOM_MATCH);
-		}
-
-	  	@Override public boolean test(BlockState blockstate, Random random) {
-		    return ${containsAnyOfBlocks(data.blocksToReplace "blockstate")?replace("stone_ore_replaceables", "base_stone_overworld")};
-	  	}
-
-        @Override protected IRuleTestType<?> getType() {
-	    		return CUSTOM_MATCH;
-	  	}
-	}
-
 	public static final Set<ResourceLocation> GENERATE_BIOMES =
 	<#if spawnBiomes?has_content && !isDimensionTag>
 	ImmutableSet.of(
@@ -141,6 +123,24 @@ public class ${name}Feature extends OreFeature {
 		return super.generate(world, generator, random, pos, config);
 	}
 	</#if>
+
+	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD) public static class ${name}FeatureRuleTest extends RuleTest {
+		static final ${name}FeatureRuleTest INSTANCE = new ${name}FeatureRuleTest();
+	  	private static final Codec<${name}FeatureRuleTest> CODEC = Codec.unit(() -> INSTANCE);
+		private static final IRuleTestType<${name}FeatureRuleTest> CUSTOM_MATCH = () -> CODEC;
+
+		@SubscribeEvent public static void init(FMLCommonSetupEvent event) {
+			Registry.register(Registry.RULE_TEST, new ResourceLocation("${modid}:${registryname}_match"), CUSTOM_MATCH);
+		}
+
+	  	@Override public boolean test(BlockState blockstate, Random random) {
+		    return ${containsAnyOfBlocks(data.blocksToReplace "blockstate")?replace("stone_ore_replaceables", "base_stone_overworld")};
+	  	}
+
+        @Override protected IRuleTestType<?> getType() {
+	    		return CUSTOM_MATCH;
+	  	}
+	}
 }
 <#-- @formatter:on -->
 <#function expandBiomeTag biomeTag visitedTags=[]>
