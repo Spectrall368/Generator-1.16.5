@@ -10,14 +10,6 @@
           <#list w.normalizeTagElements(tag.resourcePath(), 2, elements) as value>
 			<@tagEntry value value.getMappedValue(2)/><#sep>,
           </#list>
-      <#elseif type == "biomes" || type == "structures">
-          <#list w.normalizeTagElements(tag.resourcePath(), 0, elements) as value>
-			<@tagEntry value value/><#sep>,
-          </#list>
-      <#elseif type == "damage_types" || type == "game_events">
-          <#list w.normalizeTagElements(tag.resourcePath(), 1, elements) as value>
-			<@tagEntry value value.getMappedValue(1)/><#sep>,
-          </#list>
       <#elseif type == "functions">
           <#list w.filterBrokenReferences(elements) as value>
 			<@tagEntry value generator.getResourceLocationForModElement(value)/><#sep>,

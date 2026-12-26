@@ -1,6 +1,5 @@
 _default: mineshaft
 _mcreator_map_template: "@modid:@registryname"
-_bypass_prefix: "#"
 pillager_outpost: pillager_outpost
 mineshaft: mineshaft
 mineshaft_mesa: mineshaft_mesa

@@ -110,7 +110,7 @@ public class ${name}Structure extends ${JavaModName}StructureBase {
         <#local tagElements = w.getWorkspace().getTagElements()>
         <#list tagElements.keySet() as rawKey>
             <#if rawKey.type().name() == "BIOMES">
-                <#local currentTag = "#" + (rawKey.resourcePath()?contains(":")?then("", "minecraft:")) + rawKey.resourcePath()>
+                <#local currentTag = ("#" + (rawKey.resourcePath()?contains(":")?then("", "minecraft:")) + rawKey.resourcePath())?replace("mod:", modid + ":")>
                 <#if currentTag == biomeTag>
                     <#local tagFound = true>
                     <#local biomeEntries = tagElements.get(rawKey)>
